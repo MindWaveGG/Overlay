@@ -572,7 +572,7 @@
 
   <div class="row">
     <label>Google Apps Script URL</label>
-    <input type="text" id="gasUrl" value="https://calm-star-cc65.mind0owave.workers.dev" style="width:100%; background:var(--bg); border:1px solid var(--panel-border); color:var(--gold-bright); padding:7px 8px; border-radius:6px; font-family:'Consolas',monospace; font-size:11px;">
+    <input type="text" id="gasUrl" value="http://127.0.0.1:8770" style="width:100%; background:var(--bg); border:1px solid var(--panel-border); color:var(--gold-bright); padding:7px 8px; border-radius:6px; font-family:'Consolas',monospace; font-size:11px;">
   </div>
 
   <div class="row">
@@ -4425,14 +4425,14 @@ function LD_GOLD_ALPHA(){
   const restoredFromLocalStorage = tryAutoLoadFromLocalStorage();
   // Saved settings still contain the old script.google.com exec URL.
   // Reads must go to the worker or the browser hits CORS again.
-  (function forceWorkerGasUrl(){
-    const el = document.getElementById('gasUrl');
-    if(!el) return;
-    const v = (el.value || '').trim();
-    if(!v || v.indexOf('script.google.com') !== -1 || v.indexOf('__GAS_EXEC_URL__') !== -1){
-      el.value = 'https://calm-star-cc65.mind0owave.workers.dev';
-    }
-  })();
+(function forceLocalHub(){
+  const el = document.getElementById('gasUrl');
+  if(!el) return;
+  const v = (el.value || '').trim();
+  if(!v || v.indexOf('script.google.com') !== -1 || v.indexOf('workers.dev') !== -1 || v.indexOf('__GAS_EXEC_URL__') !== -1){
+    el.value = 'http://127.0.0.1:8770';
+  }
+})();
   if(!restoredFromLocalStorage){
     syncLabels();
     buildRings();
